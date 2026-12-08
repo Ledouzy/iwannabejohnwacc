@@ -3,27 +3,44 @@
 [ext_resource type="Texture2D" uid="uid://dam15rr1to8xv" path="res://assets/Images/jack_upgrade_bg.png" id="1_ck0at"]
 [ext_resource type="Texture2D" uid="uid://cl746l3ivthqg" path="res://assets/Images/jack_upgrade.png" id="2_obdsx"]
 
-[node name="JackUpgrade" type="CanvasLayer" unique_id=1518194160]
+[node name="JackUpgrade" type="Control" unique_id=538933148]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Background" type="TextureRect" parent="." unique_id=1882286643]
-offset_left = -40.0
-offset_right = 200.0
-offset_bottom = 240.0
+layout_mode = 0
+offset_left = -120.0
+offset_top = -73.0
+offset_right = 120.0
+offset_bottom = 167.0
 texture = ExtResource("1_ck0at")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=163145418]
-offset_left = -48.0
-offset_bottom = 144.0
+layout_mode = 0
+offset_left = -128.0
+offset_top = -73.0
+offset_right = -80.0
+offset_bottom = 71.0
 color = Color(0, 0, 0, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=493432013]
-offset_left = 160.0
-offset_right = 208.0
-offset_bottom = 144.0
+layout_mode = 0
+offset_left = 80.0
+offset_top = -73.0
+offset_right = 128.0
+offset_bottom = 71.0
 color = Color(0, 0, 0, 1)
 
 [node name="Sprite" type="TextureRect" parent="." unique_id=739298852]
-offset_left = -40.0
-offset_right = 200.0
-offset_bottom = 240.0
+layout_mode = 0
+offset_left = -120.0
+offset_top = -73.0
+offset_right = 120.0
+offset_bottom = 167.0
 texture = ExtResource("2_obdsx")

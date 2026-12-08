@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cexc0j0reomt7" path="res://scripts/UI/cutscene_screen.gd" id="1_ndytl"]
 [ext_resource type="PackedScene" uid="uid://dlfuuuyjvddts" path="res://scenes/logic/dialog_manager.tscn" id="2_sdsos"]
+[ext_resource type="PackedScene" uid="uid://dprkl7382iol2" path="res://scenes/UI/black_bars.tscn" id="3_sdsos"]
 
 [node name="CutsceneScreen" type="CanvasLayer" unique_id=1126385940]
 process_mode = 3
@@ -10,3 +11,16 @@ cutscene_name = "himelia_reveal"
 
 [node name="dialog_manager" parent="." unique_id=824194023 instance=ExtResource("2_sdsos")]
 scene_text_file = "res://assets/dialogue/cutscene.json"
+
+[node name="BlackBars" parent="." unique_id=1804627209 instance=ExtResource("3_sdsos")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -72.0
+offset_right = -128.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 2

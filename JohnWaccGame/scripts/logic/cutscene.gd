@@ -1,4 +1,4 @@
-class_name cutscene extends CanvasLayer
+class_name cutscene extends Node
 
 @export var dialog_key = ""
 @onready var dialog_manager: Node = $"../dialog_manager"
