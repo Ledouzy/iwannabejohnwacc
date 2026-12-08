@@ -55,6 +55,7 @@ back_sfx = NodePath("UI/MenuBack")
 [node name="6rdSanctary" type="AudioStreamPlayer" parent="Musics" unique_id=1334658016]
 stream = ExtResource("2_e3jjc")
 bus = &"Music"
+parameters/looping = true
 
 [node name="TempleOfTheSun" type="AudioStreamPlayer" parent="Musics" unique_id=771599168]
 stream = ExtResource("2_acg88")

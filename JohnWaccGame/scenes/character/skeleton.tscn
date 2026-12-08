@@ -120,7 +120,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hnpsg"]
-size = Vector2(9, 16)
+size = Vector2(11, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_10dqq"]
 
@@ -135,6 +135,7 @@ sprite_frames = SubResource("SpriteFrames_0udbn")
 animation = &"IdleSide"
 
 [node name="HurtBox" parent="." unique_id=631934805 instance=ExtResource("2_auywf")]
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1149056122]
 position = Vector2(0.5, 0)

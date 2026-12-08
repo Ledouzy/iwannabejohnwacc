@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://pgsyxf38iyvp" path="res://scenes/character/player_topdown.tscn" id="2_kl3xd"]
 [ext_resource type="Script" uid="uid://clu3xijl2ddsp" path="res://scripts/global/camera_topdown.gd" id="3_4dn6n"]
 [ext_resource type="TileSet" uid="uid://ve75kdpktk4j" path="res://assets/Tilemaps/topdown_test.tres" id="4_fjpv0"]
+[ext_resource type="PackedScene" uid="uid://c07a87qtnm0jx" path="res://scenes/objects/sword_object.tscn" id="5_llnpq"]
 [ext_resource type="PackedScene" uid="uid://d0uni3hjywdt1" path="res://scenes/character/car_topdown.tscn" id="5_ufv6w"]
 [ext_resource type="PackedScene" uid="uid://uubj1fhojd3u" path="res://scenes/logic/camera_lock.tscn" id="6_c1mhh"]
 [ext_resource type="PackedScene" uid="uid://yxf20l4mb2dl" path="res://scenes/logic/camera_unlock.tscn" id="7_1mbhw"]
@@ -35,6 +36,9 @@ player = NodePath("../Player")
 position = Vector2(26, 65)
 
 [node name="Level" type="Node2D" parent="." unique_id=1009897138]
+
+[node name="SwordObject" parent="Level" unique_id=2056139566 instance=ExtResource("5_llnpq")]
+position = Vector2(71, 9)
 
 [node name="Background" type="TileMapLayer" parent="Level" unique_id=189972190]
 z_index = -10

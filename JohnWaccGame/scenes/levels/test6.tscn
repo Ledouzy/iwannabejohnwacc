@@ -14,6 +14,11 @@
 [ext_resource type="PackedScene" uid="uid://dytiwk522x40r" path="res://scenes/logic/dialog_area.tscn" id="11_2p150"]
 [ext_resource type="PackedScene" uid="uid://c4xvlbve5ig7b" path="res://scenes/objects/heal_area.tscn" id="11_b5w2o"]
 [ext_resource type="PackedScene" uid="uid://ct2s5aa8ds5wg" path="res://scenes/character/skeleton_side.tscn" id="14_22n77"]
+[ext_resource type="PackedScene" uid="uid://chxfejwe6c3rm" path="res://scenes/objects/armor_object.tscn" id="15_4do8j"]
+[ext_resource type="PackedScene" uid="uid://dh30aokta860f" path="res://scenes/objects/boots_object.tscn" id="16_vn5yp"]
+[ext_resource type="PackedScene" uid="uid://jvumsbxnsd8d" path="res://scenes/objects/gloves_object.tscn" id="17_s5hf2"]
+[ext_resource type="PackedScene" uid="uid://b5b2p2nvf86e1" path="res://scenes/objects/hookshot_object.tscn" id="18_hl7mt"]
+[ext_resource type="PackedScene" uid="uid://c07a87qtnm0jx" path="res://scenes/objects/sword_object.tscn" id="19_l3wct"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_22n77"]
 
@@ -165,6 +170,21 @@ shape = SubResource("RectangleShape2D_ihebq")
 
 [node name="SkeletonSide" parent="." unique_id=86304550 instance=ExtResource("14_22n77")]
 position = Vector2(552, -26)
+
+[node name="ArmorObject" parent="." unique_id=2056139566 instance=ExtResource("15_4do8j")]
+position = Vector2(198, -11)
+
+[node name="BootsObject" parent="." unique_id=456409608 instance=ExtResource("16_vn5yp")]
+position = Vector2(285, -11)
+
+[node name="GlovesObject" parent="." unique_id=819365086 instance=ExtResource("17_s5hf2")]
+position = Vector2(321, -11)
+
+[node name="HookshotObject" parent="." unique_id=2006163737 instance=ExtResource("18_hl7mt")]
+position = Vector2(380, -11)
+
+[node name="SwordObject" parent="." unique_id=1732873644 instance=ExtResource("19_l3wct")]
+position = Vector2(59, -26)
 
 [editable path="Player"]
 [editable path="Player/PlayerBody"]

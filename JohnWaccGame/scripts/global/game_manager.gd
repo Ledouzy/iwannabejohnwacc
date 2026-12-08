@@ -16,6 +16,12 @@ var stage_names: Array = ["1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1",
 @onready var heartsContainer: HBoxContainer = $CanvasLayer/Base/MarginContainer/HBoxContainer/Hearts
 @onready var HEART = preload("uid://bfkt5jeh8r31c") # heart scene
 
+@onready var gloves: TextureRect = $CanvasLayer/Base/MarginContainer/HBoxContainer/Gloves
+@onready var sword: TextureRect = $CanvasLayer/Base/MarginContainer/HBoxContainer/Sword
+@onready var hookshot: TextureRect = $CanvasLayer/Base/MarginContainer/HBoxContainer/Hookshot
+@onready var boots: TextureRect = $CanvasLayer/Base/MarginContainer/HBoxContainer/Boots
+@onready var armor: TextureRect = $CanvasLayer/Base/MarginContainer/HBoxContainer/Armor
+
 # reference to the player
 @onready var player: CharacterBody2D = $"../Player"
 
@@ -101,3 +107,28 @@ func add_point(n: int = 1):
 	save_system.current_data.coins = score
 	# display the new amount of coins
 	coins_label.text = str(score)
+	
+	
+func obtain_sword():
+	#sword.visible = true
+	pause_menu.obtain_sword()
+	
+	
+func obtain_gloves():
+	#gloves.visible = true
+	pause_menu.obtain_gloves()
+	
+
+func obtain_boots():
+	#boots.visible = true
+	pause_menu.obtain_boots()
+	
+	
+func obtain_hookshot():
+	#hookshot.visible = true
+	pause_menu.obtain_hookshot()
+	
+
+func obtain_armor():
+	#sword.visible = true
+	pause_menu.obtain_armor()

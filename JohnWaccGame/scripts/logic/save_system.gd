@@ -12,6 +12,7 @@ var loaded_data: Dictionary = {
 	"jump_boots": false, # allows for 2 jumps, TODO: implement this
 	"hookshot": false, # allows for hookshot, TODO: implement this
 	"sword": false, # allows for sword, TODO: implement this
+	"gloves": false,
 	"MAX_HP": 6, # number of HP
 	"coins": 0, # number of coins
 	"Lives": 3, # number of lives
@@ -32,6 +33,7 @@ var current_data: Dictionary = {
 	"jump_boots": false,
 	"hookshot": false,
 	"sword": false,
+	"gloves": false,
 	"MAX_HP": 6,
 	"coins": 0,
 	"Lives": 3,
@@ -52,6 +54,7 @@ var checkpoint_data: Dictionary = {
 	"jump_boots": false,
 	"hookshot": false,
 	"sword": false,
+	"gloves": false,
 	"MAX_HP": 6,
 	"coins": 0,
 	"Lives": 3,
@@ -108,10 +111,7 @@ func _load_data(file_id: int):
 		var save_data = data.duplicate()
 		
 		# make loaded data have the value from the file
-		loaded_data.name = save_data.name
-		loaded_data.stage = save_data.stage
-		loaded_data.coins = save_data.coins
-		# TODO: add the rest
+		loaded_data = save_data
 		
 		# release the lock
 		load_lock.unlock()

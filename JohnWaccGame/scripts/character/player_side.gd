@@ -30,6 +30,12 @@ class_name player_side
 @export var hold_jump_slows_gravity = false
 @export var gravity_modifier = 0.9
 
+# Equipment/Items
+var has_sword = false
+var has_hookshot = false
+var has_armor = false
+var has_gloves = false
+
 var speedMult = 1.0 ## mults the speed by this constant, changes if sprinting
 var coyote_timer = 0
 var can_jump = true
@@ -82,6 +88,7 @@ var cant_jump = false # stops from jumping
 @onready var camera: Camera2D = $"../Camera2D"
 @onready var hookshot_raycast: RayCast2D = $PlayerBody/HookshotRaycast
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var player: Node2D = $PlayerBody
 
 @onready var hook_1: Sprite2D = $PlayerBody/Hook1
 @onready var hook_2: Sprite2D = $PlayerBody/Hook2
@@ -89,6 +96,19 @@ var cant_jump = false # stops from jumping
 
 # ready just for camera lmao. Else the camera will scroll while loading checkpoint
 func _ready() -> void:
+	# Set up player using data in the save file
+	MAX_HEALTH = save_system.current_data.get("MAX_HP")
+	if save_system.current_data.get("jump_boots"):
+		obtain_boots()
+	if save_system.current_data.get("armor"):
+		obtain_armor()
+	if save_system.current_data.get("hookshot"):
+		obtain_hookshot()
+	if save_system.current_data.get("sword"):
+		obtain_sword()
+	if save_system.current_data.get("gloves"):
+		obtain_gloves()
+		
 	# disable camera smoothing and set the camera to the player's location
 	camera.position_smoothing_enabled = false
 	camera.position = self.position
@@ -143,6 +163,27 @@ func get_max_health() -> int:
 	return MAX_HEALTH
 
 
+func obtain_sword():
+	has_sword = true
+	
+	
+func obtain_gloves():
+	has_gloves = true
+	
+
+func obtain_boots():
+	MAX_JUMPS = 2
+
+
+func obtain_hookshot():
+	has_hookshot = true
+	
+	
+func obtain_armor():
+	player.change_to_armor_sprite()
+	has_armor = true
+	
+
 ## when death timer runs out, reload current scene
 func _on_death_timer_timeout() -> void:
 	save_system.checkpoint_load(self)
@@ -158,7 +199,7 @@ func take_damage(damage,direction) -> void:
 		
 		# make us not collide with enemies 
 		player_body.collision_mask = 0b001
-		player_body.collision_layer = 0b1001000
+		player_body.collision_layer = 0b11001000
 		
 		# start invulnerability timer
 		damage_timer.start()
@@ -195,7 +236,7 @@ func take_damage(damage,direction) -> void:
 			
 		# set mask back to collide with enemies
 		player_body.collision_mask = 0b101
-		player_body.collision_layer = 0b1001010
+		player_body.collision_layer = 0b11001010
 
 
 # increase the health of the player by the amount specified
@@ -431,7 +472,7 @@ func _physics_process(delta: float) -> void:
 			animation_player.play("hookReset")
 		
 	# Handles PickUp objects and enemies
-	if Input.is_action_just_pressed("pick") and pickupanim == false and !waitforanimationend and is_on_floor():
+	if Input.is_action_just_pressed("pick") and pickupanim == false and !waitforanimationend and is_on_floor() and has_gloves:
 		# indicates that we use pickup variants of animations
 		pickupanim = true
 		# prevent from jumping during animation
@@ -477,7 +518,7 @@ func _physics_process(delta: float) -> void:
 		cant_jump = false
 		
 	# Handles throwing objects and enemies
-	if Input.is_action_just_pressed("pick") and pickupanim == true and !waitforanimationend:
+	if Input.is_action_just_pressed("pick") and pickupanim == true and !waitforanimationend and has_gloves:
 		# indicate that we aren't holding anything anymore and locks animations
 		pickupanim = false
 		waitforanimationend = true
@@ -494,7 +535,7 @@ func _physics_process(delta: float) -> void:
 		waitforanimationend = false
 		
 	# Handles attacking, right now only for sword and on side
-	if Input.is_action_just_pressed("attack") and !waitforanimationend and !pickupanim and !hookshot_active and !hookshot_target:
+	if Input.is_action_just_pressed("attack") and !waitforanimationend and !pickupanim and !hookshot_active and !hookshot_target and has_sword:
 		# print("attack") # debug message
 		# we are attacking
 		attackanim = true
@@ -543,7 +584,7 @@ func _physics_process(delta: float) -> void:
 		attackanim = false
 		
 	# logic for activating hookshot
-	if Input.is_action_just_pressed("hookshot") and ((!waitforanimationend and !pickupanim) or hookshot_cling) and !hookshot_active and !hookshot_target and !attackanim and can_hook:
+	if Input.is_action_just_pressed("hookshot") and ((!waitforanimationend and !pickupanim) or hookshot_cling) and !hookshot_active and !hookshot_target and !attackanim and can_hook and has_hookshot:
 		can_hook = false
 		cant_jump = true
 		hook_is_returned = false

@@ -11,7 +11,7 @@ size = Vector2(10, 13)
 
 [node name="Beaver" type="CharacterBody2D" unique_id=588698386]
 collision_layer = 4
-collision_mask = 7
+collision_mask = 39
 script = ExtResource("1_3wayd")
 speed = 30
 MAX_HEALTH = 3

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://jvumsbxnsd8d"]
+
+[ext_resource type="Script" uid="uid://dc22wepxpjan4" path="res://scripts/objects/gloves_object.gd" id="1_sta3p"]
+[ext_resource type="Texture2D" uid="uid://ihbkwhcw3ra4" path="res://assets/sprites/Characters/player.png" id="2_s45od"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blce0"]
+atlas = ExtResource("2_s45od")
+region = Rect2(64, 144, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uhd05"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blce0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ihebq"]
+
+[node name="GlovesObject" type="Area2D" unique_id=2056139566]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_sta3p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=640527368]
+sprite_frames = SubResource("SpriteFrames_uhd05")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763727871]
+shape = SubResource("RectangleShape2D_ihebq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

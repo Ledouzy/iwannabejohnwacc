@@ -125,7 +125,7 @@ animations = [{
 
 [node name="Hedgehog" type="CharacterBody2D" unique_id=1541852465]
 collision_layer = 4
-collision_mask = 5
+collision_mask = 39
 script = ExtResource("1_4p5vq")
 
 [node name="WallCheckRight" type="RayCast2D" parent="." unique_id=63535624]

@@ -10,6 +10,44 @@ var opened : bool = false
 @onready var resume_button: Button = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer/ResumeButton
 # reference to the player
 @onready var player = $"../../../Player"
+# Objects the player has
+@onready var gloves: TextureRect = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2/Gloves
+@onready var sword: TextureRect = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2/Sword
+@onready var hookshot: TextureRect = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2/Hookshot
+@onready var boots: TextureRect = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2/Boots
+@onready var armor: TextureRect = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2/Armor
+
+func _ready() -> void:
+	if save_system.current_data.get("jump_boots"):
+		boots.visible = true
+	if save_system.current_data.get("armor"):
+		armor.visible = true
+	if save_system.current_data.get("hookshot"):
+		hookshot.visible = true
+	if save_system.current_data.get("sword"):
+		sword.visible = true
+	if save_system.current_data.get("gloves"):
+		gloves.visible = true
+
+
+func obtain_sword():
+	sword.visible = true
+	
+	
+func obtain_gloves():
+	gloves.visible = true
+	
+	
+func obtain_boots():
+	boots.visible = true
+	
+	
+func obtain_hookshot():
+	hookshot.visible = true
+	
+	
+func obtain_armor():
+	armor.visible = true
 
 
 func focused():

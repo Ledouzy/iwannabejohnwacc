@@ -219,6 +219,7 @@ layout_mode = 2
 theme_override_constants/separation = 0
 
 [node name="Gloves" type="TextureRect" parent="UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=102626804]
+visible = false
 z_index = 1
 layout_mode = 2
 texture = SubResource("AtlasTexture_cl66x")
@@ -229,6 +230,7 @@ layout_mode = 0
 texture = SubResource("AtlasTexture_p55f2")
 
 [node name="Sword" type="TextureRect" parent="UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1708904748]
+visible = false
 z_index = 1
 layout_mode = 2
 texture = SubResource("AtlasTexture_pksm6")
@@ -239,6 +241,7 @@ layout_mode = 0
 texture = SubResource("AtlasTexture_p55f2")
 
 [node name="Hookshot" type="TextureRect" parent="UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1663955470]
+visible = false
 z_index = 1
 layout_mode = 2
 texture = SubResource("AtlasTexture_6lhc8")
@@ -249,6 +252,7 @@ layout_mode = 0
 texture = SubResource("AtlasTexture_p55f2")
 
 [node name="Boots" type="TextureRect" parent="UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1484829771]
+visible = false
 z_index = 1
 layout_mode = 2
 texture = SubResource("AtlasTexture_bbhgf")
@@ -259,6 +263,7 @@ layout_mode = 0
 texture = SubResource("AtlasTexture_p55f2")
 
 [node name="Armor" type="TextureRect" parent="UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1792696409]
+visible = false
 z_index = 1
 layout_mode = 2
 texture = SubResource("AtlasTexture_je8bx")

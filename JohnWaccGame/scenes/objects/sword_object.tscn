@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c07a87qtnm0jx"]
+
+[ext_resource type="Texture2D" uid="uid://ihbkwhcw3ra4" path="res://assets/sprites/Characters/player.png" id="1_8yetw"]
+[ext_resource type="Script" uid="uid://bltxyb6m43u1l" path="res://scripts/objects/sword_object.gd" id="1_etiad"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etiad"]
+atlas = ExtResource("1_8yetw")
+region = Rect2(0, 144, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ihebq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etiad")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ihebq"]
+
+[node name="SwordObject" type="Area2D" unique_id=2056139566]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_etiad")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=640527368]
+sprite_frames = SubResource("SpriteFrames_ihebq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763727871]
+shape = SubResource("RectangleShape2D_ihebq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
