@@ -68,6 +68,8 @@ func update_hearts():
 	# keep track of the health of the player
 	max_health = player.MAX_HEALTH
 	health = max_health
+	for n in range(0, health/2, 1):
+		hearts[n].texture.region = Rect2(16.0, 0.0, 8.0, 8.0)
 
 
 func _process(delta: float) -> void:

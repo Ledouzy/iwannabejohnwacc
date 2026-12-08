@@ -191,6 +191,7 @@ func obtain_armor():
 	MAX_HEALTH = 8
 	health = MAX_HEALTH
 	var game_manager = %GameManager
+	game_manager._ready()
 	game_manager.update_hearts()
 	
 

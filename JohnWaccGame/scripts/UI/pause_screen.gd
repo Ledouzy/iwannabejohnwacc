@@ -38,9 +38,19 @@ func _ready() -> void:
 	if save_system.current_data.get("name") == "Hime":
 		player_sprite.texture.set_atlas(HIME)
 		player_portrait.texture.set_region(Rect2(0,32,32,32))
+		boots.texture.set_atlas(HIME)
+		armor.texture.set_atlas(HIME)
+		hookshot.texture.set_atlas(HIME)
+		sword.texture.set_atlas(HIME)
+		gloves.texture.set_atlas(HIME)
 	elif save_system.current_data.get("name") == "Lance":
 		player_sprite.texture.set_atlas(LANCE)
 		player_portrait.texture.set_region(Rect2(0,64,32,32))
+		boots.texture.set_atlas(LANCE)
+		armor.texture.set_atlas(LANCE)
+		hookshot.texture.set_atlas(LANCE)
+		sword.texture.set_atlas(LANCE)
+		gloves.texture.set_atlas(LANCE)
 
 
 func obtain_sword():
