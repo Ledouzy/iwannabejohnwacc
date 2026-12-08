@@ -18,6 +18,8 @@ var stage_names: Array = ["1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1",
 @onready var spacer: Control = $HBoxContainer/Spacer
 @onready var spacer_4: Control = $HBoxContainer/Spacer4
 @onready var delete_button: Button = $HBoxContainer/DeleteButton
+@onready var NameEntry: HBoxContainer = $HBoxContainer2
+@onready var line_edit: LineEdit = $HBoxContainer2/LineEdit
 
 const HIME = preload("uid://b1i41bnk6ocjh")
 const PLAYERUPGRADED = preload("uid://b1olflgpx4gwv")
@@ -57,8 +59,7 @@ func display_save_data(data):
 
 
 func _on_play_button_pressed() -> void:
-	# hides the screen
-	self.get_parent().get_parent().visible = false
+	
 	
 	# change current data to the selected save file
 	save_system.select_save_file(file_id)
@@ -66,9 +67,10 @@ func _on_play_button_pressed() -> void:
 	# if no data
 	if save_data == null:
 		# create a new save data and load the first level
-		save_system.create_new_save(file_id)
-		scene_manager.load_level(0)
+		NameEntry.visible = true
 	else:
+		# hides the screen
+		self.get_parent().get_parent().visible = false
 		# load data from the selected save file
 		save_system._load(file_id)
 		# load into correct scene
@@ -78,3 +80,11 @@ func _on_play_button_pressed() -> void:
 # make sure that focus isn't lost
 func _on_delete_button_pressed() -> void:
 	play_button.grab_focus()
+
+
+func _on_confirm_button_pressed() -> void:
+	# hides the screen
+	self.get_parent().get_parent().visible = false
+	var player_name = line_edit.text
+	save_system.create_new_save(file_id, player_name)
+	scene_manager.load_level(0)

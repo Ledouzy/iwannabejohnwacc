@@ -5,6 +5,7 @@
 [ext_resource type="LabelSettings" uid="uid://djqms57dwnula" path="res://assets/fonts/default_text.tres" id="3_rne80"]
 [ext_resource type="PackedScene" uid="uid://bcfnr3wci4rq3" path="res://scenes/UI/base_button.tscn" id="5_78sj6"]
 [ext_resource type="Theme" uid="uid://cgdmm8t24aysm" path="res://assets/ressources/trash_button.tres" id="6_43el8"]
+[ext_resource type="Theme" uid="uid://divqfgclw4rhu" path="res://assets/ressources/UI.tres" id="7_d6a30"]
 [ext_resource type="Script" uid="uid://cdlkq4n4b3a7n" path="res://scripts/UI/delete_button.gd" id="7_rne80"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_43el8"]
@@ -26,9 +27,10 @@ grow_vertical = 2
 script = ExtResource("1_icqg6")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=564958722]
+custom_maximum_size = Vector2(-1, 16)
 layout_mode = 0
 offset_right = 152.0
-offset_bottom = 16.0
+offset_bottom = 20.0
 theme_override_constants/separation = 0
 alignment = 1
 
@@ -81,6 +83,28 @@ focus_neighbor_bottom = NodePath(".")
 theme = ExtResource("6_43el8")
 script = ExtResource("7_rne80")
 
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1949654436]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_right = 142.0
+offset_bottom = 20.0
+theme_override_constants/separation = 0
+
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer2" unique_id=654287593]
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("7_d6a30")
+placeholder_text = "Jack"
+
+[node name="ConfirmButton" parent="HBoxContainer2" unique_id=1485460797 instance=ExtResource("5_78sj6")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath("../DeleteButton")
+text = "Confirm"
+
 [connection signal="pressed" from="HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/DeleteButton" to="." method="_on_delete_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/DeleteButton" to="HBoxContainer/DeleteButton" method="_on_pressed"]
+[connection signal="pressed" from="HBoxContainer2/ConfirmButton" to="." method="_on_confirm_button_pressed"]

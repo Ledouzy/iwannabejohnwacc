@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://daw2eekshyb83"]
+
+[ext_resource type="Script" uid="uid://cde66hxhumpbd" path="res://scripts/UI/save_files.gd" id="1_icqg6"]
+[ext_resource type="Theme" uid="uid://u3py1nu5dm5d" path="res://assets/ressources/UI_no_box.tres" id="2_43el8"]
+[ext_resource type="LabelSettings" uid="uid://djqms57dwnula" path="res://assets/fonts/default_text.tres" id="3_rne80"]
+[ext_resource type="PackedScene" uid="uid://bcfnr3wci4rq3" path="res://scenes/UI/base_button.tscn" id="5_78sj6"]
+[ext_resource type="Theme" uid="uid://cgdmm8t24aysm" path="res://assets/ressources/trash_button.tres" id="6_43el8"]
+[ext_resource type="Theme" uid="uid://divqfgclw4rhu" path="res://assets/ressources/UI.tres" id="7_d6a30"]
+[ext_resource type="Script" uid="uid://cdlkq4n4b3a7n" path="res://scripts/UI/delete_button.gd" id="7_rne80"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_43el8"]
+load_path = "res://.godot/imported/player.png-1fb911cd0fc7161cbc5ea5b16d0e7f6f.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6a30"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_43el8")
+region = Rect2(0, 0, 16, 16)
+
+[node name="SaveFile" type="Control" unique_id=1428793453]
+custom_minimum_size = Vector2(144, 16)
+layout_mode = 3
+anchor_right = 0.95000005
+anchor_bottom = 1.0
+offset_bottom = -128.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_icqg6")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=564958722]
+layout_mode = 0
+offset_right = 152.0
+offset_bottom = 20.0
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="HBoxContainer" unique_id=1331634060]
+layout_mode = 2
+theme = ExtResource("2_43el8")
+text = "Jack"
+label_settings = ExtResource("3_rne80")
+
+[node name="Spacer2" type="Control" parent="HBoxContainer" unique_id=1877226951]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Stage" type="Label" parent="HBoxContainer" unique_id=1274120910]
+layout_mode = 2
+theme = ExtResource("2_43el8")
+text = "0"
+label_settings = ExtResource("3_rne80")
+
+[node name="Spacer3" type="Control" parent="HBoxContainer" unique_id=1809969282]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SaveIcon" type="TextureRect" parent="HBoxContainer" unique_id=924313301]
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_d6a30")
+stretch_mode = 2
+
+[node name="Spacer" type="Control" parent="HBoxContainer" unique_id=1600429872]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayButton" parent="HBoxContainer" unique_id=1194301000 instance=ExtResource("5_78sj6")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath("../DeleteButton")
+text = "Play"
+
+[node name="Spacer4" type="Control" parent="HBoxContainer" unique_id=605217285]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DeleteButton" type="Button" parent="HBoxContainer" unique_id=1745296099]
+layout_mode = 2
+focus_neighbor_left = NodePath("../PlayButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+theme = ExtResource("6_43el8")
+script = ExtResource("7_rne80")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1949654436]
+visible = false
+layout_mode = 0
+offset_left = 58.0
+offset_right = 160.0
+offset_bottom = 20.0
+theme_override_constants/separation = 0
+
+[node name="TextEdit" type="TextEdit" parent="HBoxContainer2" unique_id=1909207971]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("7_d6a30")
+placeholder_text = "Jack"
+
+[node name="PlayButton" parent="HBoxContainer2" unique_id=1485460797 instance=ExtResource("5_78sj6")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath("../DeleteButton")
+text = "Confirm"
+
+[connection signal="pressed" from="HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/DeleteButton" to="." method="_on_delete_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/DeleteButton" to="HBoxContainer/DeleteButton" method="_on_pressed"]

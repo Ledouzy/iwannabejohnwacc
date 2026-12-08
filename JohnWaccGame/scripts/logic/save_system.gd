@@ -148,10 +148,14 @@ func _load(file_id: int):
 	
 
 # create new save data
-func create_new_save(file_id):
+func create_new_save(file_id, player_name: String):
+	# Input validation
+	if player_name.length() > 5 or player_name.length() < 1:
+		player_name = "Jack"
+	
 	# reset the current data
 	current_data = {
-		"name": "Jack",
+		"name": player_name,
 		"stage": 0, 
 		"armor": false,
 		"jump_boots": false,

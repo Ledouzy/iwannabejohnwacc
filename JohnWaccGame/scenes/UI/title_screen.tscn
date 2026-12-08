@@ -5,11 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://dmgcey242c8j4" path="res://assets/UI/logo.png" id="1_sa3yf"]
 [ext_resource type="FontFile" uid="uid://5awfie13afbl" path="res://assets/fonts/PixelOperator.ttf" id="3_s4lrb"]
 [ext_resource type="Texture2D" uid="uid://ctv54tps4aeg3" path="res://assets/UI/main_menu_characters2.png" id="4_3nmny"]
-[ext_resource type="Theme" uid="uid://divqfgclw4rhu" path="res://assets/ressources/UI.tres" id="4_3yumr"]
 [ext_resource type="Texture2D" uid="uid://cn10vuuv10tnm" path="res://assets/UI/grid.png" id="4_e54dn"]
 [ext_resource type="Texture2D" uid="uid://c2m78lrecq7vv" path="res://assets/UI/main_menu_characters.png" id="4_sx02u"]
 [ext_resource type="PackedScene" uid="uid://dd623so28ui25" path="res://scenes/UI/options_screen.tscn" id="7_3yumr"]
-[ext_resource type="Script" uid="uid://dak7y1gd3ajdl" path="res://scripts/UI/first_button.gd" id="7_tklts"]
 [ext_resource type="PackedScene" uid="uid://b1oegl0o0afyl" path="res://scenes/UI/credit_screen.tscn" id="8_cs5ya"]
 [ext_resource type="PackedScene" uid="uid://bcfnr3wci4rq3" path="res://scenes/UI/base_button.tscn" id="8_vg0i1"]
 [ext_resource type="Script" uid="uid://s0pivjh6w7h1" path="res://scripts/UI/back_button.gd" id="9_vg0i1"]
@@ -66,9 +64,9 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 5.0
+offset_left = 8.0
 offset_top = -72.0
-offset_right = 261.0
+offset_right = 264.0
 offset_bottom = 72.0
 grow_vertical = 2
 texture = ExtResource("4_3nmny")
@@ -79,9 +77,9 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 18.0
+offset_left = 21.0
 offset_top = -72.0
-offset_right = 274.0
+offset_right = 277.0
 offset_bottom = 72.0
 grow_vertical = 2
 texture = ExtResource("4_sx02u")
@@ -96,8 +94,8 @@ texture = ExtResource("4_e54dn")
 
 [node name="UI_elements" type="MarginContainer" parent="." unique_id=1702353622]
 layout_mode = 1
-offset_right = 161.0
-offset_bottom = 155.0
+offset_right = 160.0
+offset_bottom = 144.0
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
@@ -116,20 +114,14 @@ stretch_mode = 3
 custom_minimum_size = Vector2(64, 16)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 0
+theme_override_constants/separation = -4
 
-[node name="StartButton" type="Button" parent="UI_elements/VBoxContainer/VBoxContainer" unique_id=633662036]
+[node name="StartButton" parent="UI_elements/VBoxContainer/VBoxContainer" unique_id=1194301000 instance=ExtResource("8_vg0i1")]
 layout_mode = 2
-focus_neighbor_top = NodePath("../QuitButton")
-focus_neighbor_bottom = NodePath("../OptionsButton")
-theme = ExtResource("4_3yumr")
-action_mode = 0
 text = "Start"
-script = ExtResource("7_tklts")
 
-[node name="OptionsButton" parent="UI_elements/VBoxContainer/VBoxContainer" unique_id=1194301000 instance=ExtResource("8_vg0i1")]
+[node name="OptionsButton" parent="UI_elements/VBoxContainer/VBoxContainer" unique_id=2531379 instance=ExtResource("8_vg0i1")]
 layout_mode = 2
-focus_neighbor_top = NodePath("../StartButton")
 focus_neighbor_bottom = NodePath("../CreditsButton")
 text = "Options"
 
@@ -143,7 +135,6 @@ text = "Credits
 [node name="QuitButton" parent="UI_elements/VBoxContainer/VBoxContainer" unique_id=1351718030 instance=ExtResource("8_vg0i1")]
 layout_mode = 2
 focus_neighbor_top = NodePath("../CreditsButton")
-focus_neighbor_bottom = NodePath("../StartButton")
 text = "Quit"
 script = ExtResource("9_vg0i1")
 
@@ -159,10 +150,7 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
-[connection signal="focus_entered" from="UI_elements/VBoxContainer/VBoxContainer/StartButton" to="UI_elements/VBoxContainer/VBoxContainer/StartButton" method="_on_focus_entered"]
-[connection signal="mouse_entered" from="UI_elements/VBoxContainer/VBoxContainer/StartButton" to="UI_elements/VBoxContainer/VBoxContainer/StartButton" method="_on_mouse_entered"]
 [connection signal="pressed" from="UI_elements/VBoxContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="UI_elements/VBoxContainer/VBoxContainer/StartButton" to="UI_elements/VBoxContainer/VBoxContainer/StartButton" method="_on_pressed"]
 [connection signal="pressed" from="UI_elements/VBoxContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="UI_elements/VBoxContainer/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="UI_elements/VBoxContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
