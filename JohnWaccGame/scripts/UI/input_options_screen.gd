@@ -25,6 +25,46 @@ var input_actions = {
 	"jump": "Jump",
 	"attack": "Attack",
 	"pick": "Pick/Throw",
+	"interact": "Interact",
+	"hookshot": "Hookshot",
+	"door": "Open Door",
+}
+
+var keys = {
+	"Left Mouse Button": "Left Click",
+	"Middle Mouse Button": "Middle Click",
+	"Right Mouse Button": "Right Click",
+	"Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B)": "Pad Bottom",
+	"Joypad Button 1 (Right Action, Sony Circle, Xbox B, Nintendo A)": "Pad Right",
+	"Joypad Button 2 (Left Action, Sony Square, Xbox X, Nintendo Y)": "Pad Left",
+	"Joypad Button 3 (Top Action, Sony Triangle, Xbox Y, Nintendo X)": "Pad Top",
+	"Joypad Button 4 (Back, Sony Select, Xbox Back, Nintendo -)": "Pad Back",
+	"Joypad Button 5 (Guide, Sony PS, Xbox Home)": "Pad Guide",
+	"Joypad Button 6 (Start, Xbox Menu, Nintendo +)": "Pad Start",
+	"Joypad Button 7 (Left Stick, Sony L3, Xbox L/LS)": "Pad LS",
+	"Joypad Button 8 (Right Stick, Sony R3, Xbox R/RS)": "Pad RS",
+	"Joypad Button 9 (Left Shoulder, Sony L1, Xbox LB)": "Pad LB",
+	"Joypad Button 10 (Right Shoulder, Sony R1, Xbox RB)": "Pad RB",
+	"Joypad Button 11 (D-pad Up)": "D-pad Up",
+	"Joypad Button 12 (D-pad Down)": "D-pad Down",
+	"Joypad Button 13 (D-pad Left)": "D-pad Left",
+	"Joypad Button 14 (D-pad Right)": "D-pad Right",
+	"Joypad Button 15 (Xbox Share, PS5 Microphone, Nintendo Capture)": "Pad 15",
+	"Joypad Button 16 (Xbox Paddle 1)": "Pad 16",
+	"Joypad Button 17 (Xbox Paddle 2)": "Pad 17",
+	"Joypad Button 18 (Xbox Paddle 3)": "Pad 18",
+	"Joypad Button 19 (Xbox Paddle 4)": "Pad 19",
+	"Joypad Button 20 (PS4/5 Touchpad)": "Pad 20",
+	"Joypad Motion on Axis 0 (Left Stick X-Axis, Joystick 0 X-Axis) -": "LS Left",
+	"Joypad Motion on Axis 0 (Left Stick X-Axis, Joystick 0 X-Axis) ": "LS Right",
+	"Joypad Motion on Axis 1 (Left Stick Y-Axis, Joystick 0 Y-Axis) -": "LS Up",
+	"Joypad Motion on Axis 1 (Left Stick Y-Axis, Joystick 0 Y-Axis) ": "LS Down",
+	"Joypad Motion on Axis 2 (Right Stick X-Axis, Joystick 1 X-Axis) -": "RS Left",
+	"Joypad Motion on Axis 2 (Right Stick X-Axis, Joystick 1 X-Axis) ": "RS Right",
+	"Joypad Motion on Axis 3 (Right Stick Y-Axis, Joystick 1 Y-Axis) -": "RS Up",
+	"Joypad Motion on Axis 3 (Right Stick Y-Axis, Joystick 1 Y-Axis) ": "RS Down",
+	"Joypad Motion on Axis 4 (Joystick 2 X-Axis, Left Trigger, Sony L2, Xbox LT) ": "Pad LT",
+	"Joypad Motion on Axis 5 (Joystick 2 Y-Axis, Right Trigger, Sony R2, Xbox RT) ": "Pad RT",
 }
 
 # give focus to the screen
@@ -39,7 +79,8 @@ func _ready() -> void:
 # see above n'wah
 func _create_action_list():
 	# get the list of inputs
-	InputMap.load_from_project_settings()
+	#InputMap.load_from_project_settings()
+	global_manager.control_data.controls
 	
 	for item in action_list.get_children():
 		# flushes the current action list
@@ -59,6 +100,18 @@ func _create_action_list():
 		# for the name of the events, only get the first one, remove the suffixes, else change it to nothing
 		if events.size() > 0:
 			input_label.text = events[0].as_text().trim_suffix(" - Physical")
+			# Change to the actual name without - physical
+			input_label.text = events[0].as_text().trim_suffix(" - Physical")
+			# Try splitting at with for joystick
+			var text = events[0].as_text().rsplit("with", true, 1)[0]
+			# Add a - to tell the direction of the axis
+			if events[0] is InputEventJoypadMotion and events[0].axis_value < 0:
+				text += "-"
+			# Get the new key from the dicitonary
+			text = keys.get(text) # For keys that are way too long of a name
+			# If we did get a name, change it
+			if text != null:
+				input_label.text = text
 		else:
 			input_label.text = ""
 			
@@ -85,7 +138,7 @@ func _input(event):
 	# if we are remapping
 	if is_remapping:
 		# if the event is an inputeventkey or a mouse button
-		if (event is InputEventKey || (event is InputEventMouseButton && event.pressed)):
+		if (event is InputEventKey || (event is InputEventMouseButton && event.pressed)) || event is InputEventJoypadButton || (event is InputEventJoypadMotion and abs(event.axis_value) > 0.10):
 			# Turn double click into single click
 			if event is InputEventMouseButton && event.double_click:
 				event.double_click = false
@@ -96,6 +149,8 @@ func _input(event):
 			InputMap.action_add_event(action_to_remap, event)
 			# update the action list
 			_update_action_list(remapping_button, event)
+			# save the data to settings
+			#global_manager.save_inputs()
 			
 			# we are not remapping anymore
 			is_remapping = false
@@ -108,7 +163,19 @@ func _input(event):
 			
 # update the action list to reflect the new event linked to the action
 func _update_action_list(button, event):
+	# Change to the actual name without - physical
 	button.find_child("LabelInput").text = event.as_text().trim_suffix(" - Physical")
+	# Try splitting at with for joystick
+	var text = event.as_text().rsplit("with", true, 1)[0]
+	# Add a - to tell the direction of the axis
+	if event is InputEventJoypadMotion and event.axis_value < 0:
+		text += "-"
+	# Get the new key from the dicitonary
+	text = keys.get(text) # For keys that are way too long of a name
+	# If we did get a name, change it
+	if text != null:
+		button.find_child("LabelInput").text = text
+	global_manager.save_inputs()
 
 func _on_back_button_pressed() -> void:
 	# can't go out of menu until we've finished remapping
@@ -116,7 +183,10 @@ func _on_back_button_pressed() -> void:
 		# give focus to the parent and hide screen
 		self.visible = false
 		self.get_parent().focused()
+		global_manager.save_inputs()
 
 # if we reset, just give back the original action list
 func _on_reset_button_pressed() -> void:
+	InputMap.load_from_project_settings()
+	global_manager.save_inputs()
 	_create_action_list()

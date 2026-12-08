@@ -1,7 +1,11 @@
 extends Node
 
 # location of the settings file
-var settings_location = "user://settings.json"
+const settings_location := "user://settings.json"
+const CONTROLS_SAVE_PATH := "user://controls.tres"
+
+var input_actions := InputMap.get_actions()
+var control_data := ControlsData.new()
 
 # default settings for reseting (not implemented) or creating a new file
 var default_settings = {
@@ -120,8 +124,34 @@ func load_settings():
 		# set window size to 160x144
 		DisplayServer.window_set_size(Vector2i(160,144))
 		get_window().content_scale_size = Vector2i(160,144)
-	
-	
+
+
+func save_inputs():
+	for action in input_actions:
+		if action.begins_with("editor_") or action.begins_with("ui_"):
+			continue
+		control_data.controls[action] = InputMap.action_get_events(action)
+	var error := ResourceSaver.save(control_data, CONTROLS_SAVE_PATH)
+	if error != OK:
+		printerr("Failed to save controls! Error: ", error_string(error))
+		
+func load_inputs() -> void:
+	if not ResourceLoader.exists(CONTROLS_SAVE_PATH, &"ControlsData"):
+		save_inputs()
+		#printerr("No saved controls data in ", CONTROLS_SAVE_PATH)
+		return
+
+	control_data = ResourceLoader.load(CONTROLS_SAVE_PATH, &"ControlsData")
+	if not is_instance_valid(control_data):
+		printerr("Failed to load controls!")
+		return
+
+	for action: String in control_data.controls.keys():
+		InputMap.action_erase_events(action)
+		for event: InputEvent in control_data.controls[action]:
+			InputMap.action_add_event(action, event)
+
+
 # update the settings to new value
 func update_settings():
 	# AUDIO SETTINGS
@@ -174,6 +204,7 @@ func save_settings():
 
 func _ready() -> void:
 	load_settings()
+	load_inputs()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
