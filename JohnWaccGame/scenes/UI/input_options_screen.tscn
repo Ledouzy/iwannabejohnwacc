@@ -63,6 +63,8 @@ custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("4_of4x3")
+follow_focus = true
+draw_focus_border = true
 
 [node name="ActionList" type="VBoxContainer" parent="UI_elements/VBoxContainer2/VBoxContainer/MarginContainer/ScrollContainer" unique_id=1012714718]
 layout_mode = 2
@@ -92,6 +94,7 @@ alignment = 1
 
 [node name="ResetButton" type="Button" parent="UI_elements/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=1199369900]
 custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(-1, 16)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_neighbor_left = NodePath("../BackButton")
@@ -102,6 +105,7 @@ script = ExtResource("7_d15m6")
 
 [node name="BackButton" type="Button" parent="UI_elements/VBoxContainer2/VBoxContainer/HBoxContainer" unique_id=2007221114]
 custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(-1, 16)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_neighbor_left = NodePath("../ResetButton")

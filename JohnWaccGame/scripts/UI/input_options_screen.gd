@@ -14,6 +14,9 @@ var remapping_button = null
 @onready var action_list = $UI_elements/VBoxContainer2/VBoxContainer/MarginContainer/ScrollContainer/ActionList
 # the back button
 @onready var back_button: Button = $UI_elements/VBoxContainer2/VBoxContainer/HBoxContainer/BackButton
+@onready var reset_button: base_button = $UI_elements/VBoxContainer2/VBoxContainer/HBoxContainer/ResetButton
+@onready var scroll_container: ScrollContainer = $UI_elements/VBoxContainer2/VBoxContainer/MarginContainer/ScrollContainer
+
 
 # the dictionary for the inputs and what they correspond to
 var input_actions = {
@@ -73,6 +76,8 @@ func focused():
 	back_button.grab_focus()
 
 func _ready() -> void:
+	reset_button.focus_neighbor_top = reset_button.get_path()
+	reset_button.focus_neighbor_bottom = reset_button.get_path()
 	# create the action list for remapping
 	_create_action_list()
 	
@@ -85,6 +90,9 @@ func _create_action_list():
 	for item in action_list.get_children():
 		# flushes the current action list
 		item.queue_free()
+		
+	var prev = null
+	
 	
 	for action in input_actions:
 		# create a button and get the labels
@@ -119,6 +127,20 @@ func _create_action_list():
 		action_list.add_child(button)
 		# connect it to the action of rebinding
 		button.pressed.connect(_on_input_button_pressed.bind(button, action))
+		
+		if prev == null:
+			back_button.focus_neighbor_top = button.get_path()
+			back_button.focus_neighbor_bottom = button.get_path()
+			button.focus_neighbor_top = back_button.get_path()
+			button.focus_neighbor_right = scroll_container.get_path()
+		else:
+			button.focus_neighbor_top = prev.get_path()
+			prev.focus_neighbor_bottom = button.get_path()
+			button.focus_neighbor_right = scroll_container.get_path()
+		prev = button
+
+	if prev != null:
+		prev.focus_neighbor_bottom = back_button.get_path()
 
 # upon pressing the button
 func _on_input_button_pressed(button, action):

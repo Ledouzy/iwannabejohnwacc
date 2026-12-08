@@ -1,27 +1,9 @@
 [gd_resource type="Theme" format=3 uid="uid://v0arlr3tf6hg"]
 
 [ext_resource type="FontFile" uid="uid://5awfie13afbl" path="res://assets/fonts/PixelOperator.ttf" id="1_uy2vt"]
-[ext_resource type="Texture2D" uid="uid://chcc6dfyjmwqn" path="res://assets/UI/UI_boxes.png" id="2_hurwe"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e87vq"]
-texture = ExtResource("2_hurwe")
-region_rect = Rect2(64, 48, 32, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5up1n"]
-texture = ExtResource("2_hurwe")
-region_rect = Rect2(64, 16, 32, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aii0r"]
-texture = ExtResource("2_hurwe")
-region_rect = Rect2(64, 16, 32, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3l3a2"]
-texture = ExtResource("2_hurwe")
-region_rect = Rect2(0, 0, 64, 16)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oaugo"]
-texture = ExtResource("2_hurwe")
-region_rect = Rect2(0, 32, 64, 16)
+[ext_resource type="StyleBox" uid="uid://vcqrk8pa0g4h" path="res://assets/ressources/PressedBox.tres" id="2_035df"]
+[ext_resource type="StyleBox" uid="uid://tbdew3m6bdyv" path="res://assets/ressources/FocusBox.tres" id="3_pp121"]
+[ext_resource type="StyleBox" uid="uid://dy67ehlt5ar2w" path="res://assets/ressources/NormalBox.tres" id="4_bbl11"]
 
 [resource]
 Button/colors/font_color = Color(0, 0, 0, 1)
@@ -43,9 +25,9 @@ Button/constants/icon_max_width = 64
 Button/constants/outline_size = 0
 Button/font_sizes/font_size = 16
 Button/fonts/font = ExtResource("1_uy2vt")
-Button/styles/disabled = SubResource("StyleBoxTexture_e87vq")
-Button/styles/focus = SubResource("StyleBoxTexture_5up1n")
-Button/styles/hover = SubResource("StyleBoxTexture_aii0r")
-Button/styles/normal = SubResource("StyleBoxTexture_3l3a2")
-Button/styles/pressed = SubResource("StyleBoxTexture_oaugo")
+Button/styles/disabled = ExtResource("2_035df")
+Button/styles/focus = ExtResource("3_pp121")
+Button/styles/hover = ExtResource("3_pp121")
+Button/styles/normal = ExtResource("4_bbl11")
+Button/styles/pressed = ExtResource("2_035df")
 CheckButton/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)

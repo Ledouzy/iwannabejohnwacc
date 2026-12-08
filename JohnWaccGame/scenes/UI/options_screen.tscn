@@ -54,7 +54,7 @@ vertical_alignment = 1
 [node name="VBoxContainer" type="VBoxContainer" parent="UI_elements/VBoxContainer2" unique_id=1708386191]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = -4
 alignment = 1
 
 [node name="DisplayButton" parent="UI_elements/VBoxContainer2/VBoxContainer" unique_id=1194301000 instance=ExtResource("4_wask0")]
