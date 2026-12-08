@@ -98,6 +98,7 @@ var cant_jump = false # stops from jumping
 func _ready() -> void:
 	# Set up player using data in the save file
 	MAX_HEALTH = save_system.current_data.get("MAX_HP")
+	
 	if save_system.current_data.get("jump_boots"):
 		obtain_boots()
 	if save_system.current_data.get("armor"):
@@ -108,6 +109,8 @@ func _ready() -> void:
 		obtain_sword()
 	if save_system.current_data.get("gloves"):
 		obtain_gloves()
+	if save_system.current_data.get("name") == "Himelia":
+		player.change_to_hime_sprite()
 		
 	# disable camera smoothing and set the camera to the player's location
 	camera.position_smoothing_enabled = false
@@ -180,7 +183,8 @@ func obtain_hookshot():
 	
 	
 func obtain_armor():
-	player.change_to_armor_sprite()
+	if save_system.current_data.get("name") != "Himelia":
+		player.change_to_armor_sprite()
 	has_armor = true
 	
 

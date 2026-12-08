@@ -49,7 +49,7 @@ var current_data: Dictionary = {
 # for checkpoints
 var checkpoint_data: Dictionary = {
 	"name": "Jack",
-	"stage": 0, # levels will be in order 0,1,2,3,4 but will be converted into 1-1, 1-2, 1-3, 1-4, 2-1, etc.
+	"stage": -1, 
 	"armor": false,
 	"jump_boots": false,
 	"hookshot": false,
@@ -157,6 +157,7 @@ func create_new_save(file_id):
 		"jump_boots": false,
 		"hookshot": false,
 		"sword": false,
+		"gloves": false,
 		"MAX_HP": 6,
 		"coins": 0,
 		"Lives": 3,
@@ -220,11 +221,12 @@ func checkpoint_load(player: CharacterBody2D):
 func checkpoint_reset():
 	checkpoint_data = {
 	"name": "Jack",
-	"stage": 0, # levels will be in order 0,1,2,3,4 but will be converted into 1-1, 1-2, 1-3, 1-4, 2-1, etc.
+	"stage": -1, 
 	"armor": false,
 	"jump_boots": false,
 	"hookshot": false,
 	"sword": false,
+	"gloves": false,
 	"MAX_HP": 6,
 	"coins": 0,
 	"Lives": 3,
