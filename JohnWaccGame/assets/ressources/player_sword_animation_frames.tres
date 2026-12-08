@@ -1,0 +1,92 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cc3kgakv7ffql"]
+
+[ext_resource type="Texture2D" uid="uid://ihbkwhcw3ra4" path="res://assets/sprites/Characters/player.png" id="1_1lq8j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uicah"]
+atlas = ExtResource("1_1lq8j")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2qfr"]
+atlas = ExtResource("1_1lq8j")
+region = Rect2(16, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xub24"]
+atlas = ExtResource("1_1lq8j")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erpy8"]
+atlas = ExtResource("1_1lq8j")
+region = Rect2(48, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmtbp"]
+atlas = ExtResource("1_1lq8j")
+region = Rect2(32, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5y66v"]
+atlas = ExtResource("1_1lq8j")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tcyh3"]
+atlas = ExtResource("1_1lq8j")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("1_1lq8j")
+region = Rect2(0, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1y732"]
+atlas = ExtResource("1_1lq8j")
+region = Rect2(0, 64, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uicah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2qfr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xub24")
+}],
+"loop": 0,
+"name": &"SwordBack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_erpy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmtbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5y66v")
+}],
+"loop": 0,
+"name": &"SwordFront",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tcyh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1y732")
+}],
+"loop": 0,
+"name": &"SwordSide",
+"speed": 8.0
+}]

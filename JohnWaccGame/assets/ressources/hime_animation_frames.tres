@@ -1,6 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cm8lo7booid3h"]
 
 [ext_resource type="Texture2D" uid="uid://b1i41bnk6ocjh" path="res://assets/sprites/Characters/hime3.png" id="1_anoyt"]
+[ext_resource type="Texture2D" uid="uid://cabj0ahjsijba" path="res://assets/sprites/VFX/death.png" id="2_rjs7n"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dlswd"]
 atlas = ExtResource("1_anoyt")
@@ -26,6 +27,18 @@ region = Rect2(80, 0, 16, 16)
 atlas = ExtResource("1_anoyt")
 region = Rect2(96, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjs7n"]
+atlas = ExtResource("1_anoyt")
+region = Rect2(96, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtmom"]
+atlas = ExtResource("1_anoyt")
+region = Rect2(96, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7liy"]
+atlas = ExtResource("1_anoyt")
+region = Rect2(96, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_rj7x5"]
 atlas = ExtResource("1_anoyt")
 region = Rect2(208, 16, 16, 16)
@@ -37,6 +50,22 @@ region = Rect2(224, 16, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_rhmaq"]
 atlas = ExtResource("1_anoyt")
 region = Rect2(240, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4126"]
+atlas = ExtResource("2_rjs7n")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkdrv"]
+atlas = ExtResource("2_rjs7n")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7iby"]
+atlas = ExtResource("2_rjs7n")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rnld"]
+atlas = ExtResource("2_rjs7n")
+region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o1mc7"]
 atlas = ExtResource("1_anoyt")
@@ -391,6 +420,30 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_rjs7n")
+}],
+"loop": 1,
+"name": &"ClingBack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtmom")
+}],
+"loop": 1,
+"name": &"ClingFront",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7liy")
+}],
+"loop": 1,
+"name": &"ClingSide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_rj7x5")
 }, {
 "duration": 4.0,
@@ -402,6 +455,32 @@ animations = [{
 "loop": 0,
 "name": &"Death",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6n45u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhmaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4126")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkdrv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7iby")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rnld")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"DeathTopdown",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,

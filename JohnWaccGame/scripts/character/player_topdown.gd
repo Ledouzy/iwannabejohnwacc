@@ -89,6 +89,10 @@ func _ready() -> void:
 		obtain_sword()
 	if save_system.current_data.get("gloves"):
 		obtain_gloves()
+	if save_system.current_data.get("name") == "Hime":
+		player.change_to_hime_sprite()
+	elif save_system.current_data.get("name") == "Lance":
+		player.change_to_lance_sprite()
 	
 	# disable camera smoothing and set the camera to the player's location
 	camera.position_smoothing_enabled = false
@@ -166,7 +170,8 @@ func obtain_hookshot():
 	
 	
 func obtain_armor():
-	player.change_to_armor_sprite()
+	if save_system.current_data.get("name") != "Hime" and save_system.current_data.get("name") != "Lance":
+		player.change_to_armor_sprite()
 	has_armor = true
 	
 

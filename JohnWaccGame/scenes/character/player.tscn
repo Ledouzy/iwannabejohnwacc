@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dotnn6exktd2d" path="res://scripts/character/player.gd" id="1_erpy8"]
 [ext_resource type="Texture2D" uid="uid://ihbkwhcw3ra4" path="res://assets/sprites/Characters/player.png" id="1_p0vlq"]
-[ext_resource type="SpriteFrames" uid="uid://b7holg3kx2pg6" path="res://assets/ressources/Player_Animation_frames.tres" id="3_wmtbp"]
-[ext_resource type="SpriteFrames" uid="uid://yaighsqc05lm" path="res://assets/ressources/player_armor_animation_frames.tres" id="4_wmtbp"]
+[ext_resource type="SpriteFrames" uid="uid://b7holg3kx2pg6" path="res://assets/ressources/player_animation_frames.tres" id="3_wmtbp"]
 [ext_resource type="Texture2D" uid="uid://c25n0fxmu3akq" path="res://assets/sprites/Characters/hookshot.png" id="5_1y732"]
+[ext_resource type="SpriteFrames" uid="uid://cc3kgakv7ffql" path="res://assets/ressources/player_sword_animation_frames.tres" id="5_5y66v"]
 [ext_resource type="Animation" uid="uid://cuh1wioebaitd" path="res://assets/ressources/blink.res" id="6_fjrip"]
 [ext_resource type="PackedScene" uid="uid://c118octxh7v0b" path="res://scenes/logic/hurt_box.tscn" id="6_tuyoq"]
 
@@ -1670,95 +1670,6 @@ _data = {
 &"jump": SubResource("Animation_70d11")
 }
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uicah"]
-atlas = ExtResource("1_p0vlq")
-region = Rect2(0, 64, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g2qfr"]
-atlas = ExtResource("1_p0vlq")
-region = Rect2(16, 80, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xub24"]
-atlas = ExtResource("1_p0vlq")
-region = Rect2(16, 64, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_erpy8"]
-atlas = ExtResource("1_p0vlq")
-region = Rect2(48, 64, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wmtbp"]
-atlas = ExtResource("1_p0vlq")
-region = Rect2(32, 80, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5y66v"]
-atlas = ExtResource("1_p0vlq")
-region = Rect2(32, 64, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tcyh3"]
-atlas = ExtResource("1_p0vlq")
-region = Rect2(16, 64, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
-atlas = ExtResource("1_p0vlq")
-region = Rect2(0, 80, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1y732"]
-atlas = ExtResource("1_p0vlq")
-region = Rect2(0, 64, 16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_fjrip"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": null
-}],
-"loop": 1,
-"name": &"Idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uicah")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g2qfr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xub24")
-}],
-"loop": 0,
-"name": &"SwordBack",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_erpy8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wmtbp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5y66v")
-}],
-"loop": 0,
-"name": &"SwordFront",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tcyh3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tuyoq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1y732")
-}],
-"loop": 0,
-"name": &"SwordSide",
-"speed": 8.0
-}]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fjrip"]
 size = Vector2(28, 24)
 
@@ -1802,14 +1713,6 @@ autoplay = "IdleSide"
 frame = 1
 centered = false
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=99210194]
-visible = false
-texture_filter = 1
-position = Vector2(-8, -16)
-sprite_frames = ExtResource("4_wmtbp")
-animation = &"AttackSide"
-centered = false
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1544957056]
 libraries/ = SubResource("AnimationLibrary_70d11")
 
@@ -1836,7 +1739,7 @@ one_shot = true
 
 [node name="SwordSprite" type="AnimatedSprite2D" parent="." unique_id=990093966]
 position = Vector2(7, -22)
-sprite_frames = SubResource("SpriteFrames_fjrip")
+sprite_frames = ExtResource("5_5y66v")
 animation = &"Idle"
 
 [node name="SwordSideHurtBox" parent="." unique_id=631934805 instance=ExtResource("6_tuyoq")]

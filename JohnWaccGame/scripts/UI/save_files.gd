@@ -19,6 +19,10 @@ var stage_names: Array = ["1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1",
 @onready var spacer_4: Control = $HBoxContainer/Spacer4
 @onready var delete_button: Button = $HBoxContainer/DeleteButton
 
+const HIME = preload("uid://b1i41bnk6ocjh")
+const PLAYERUPGRADED = preload("uid://b1olflgpx4gwv")
+const LANCE = preload("uid://d2r3vne2x8g14")
+
 
 # display the data of the save file
 func display_save_data(data):
@@ -30,6 +34,12 @@ func display_save_data(data):
 		stage_label.text = str(stage_names[data.stage])
 		# update the name of the save file
 		file_name.text = data.name
+		if data.armor:
+			save_icon.texture.set_atlas(PLAYERUPGRADED)
+		if data.name == "Hime":
+			save_icon.texture.set_atlas(HIME)
+		elif data.name == "Lance":
+			save_icon.texture.set_atlas(LANCE)
 	# if no save file
 	else:
 		# hide everything and change to a New Game button

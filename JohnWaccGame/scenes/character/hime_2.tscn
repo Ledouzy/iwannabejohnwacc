@@ -15,7 +15,7 @@ script = ExtResource("1_xr8y1")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=500741014]
 position = Vector2(0, -8)
 sprite_frames = ExtResource("2_o28l2")
-animation = &"PickupFront"
+animation = &"ClingFront"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=576741577]
 position = Vector2(0, -8.5)

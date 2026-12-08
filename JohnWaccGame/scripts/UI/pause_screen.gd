@@ -16,11 +16,17 @@ var opened : bool = false
 @onready var hookshot: TextureRect = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2/Hookshot
 @onready var boots: TextureRect = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2/Boots
 @onready var armor: TextureRect = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer2/Armor
+@onready var player_portrait: TextureRect = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer3/PlayerPortrait
+@onready var player_sprite: TextureRect = $UI_elements/VBoxContainer2/MarginContainer/HBoxContainer/VBoxContainer3/PlayerSprite
+const PLAYERUPGRADED = preload("uid://b1olflgpx4gwv")
+const HIME = preload("uid://b1i41bnk6ocjh")
+const LANCE = preload("uid://d2r3vne2x8g14")
 
 func _ready() -> void:
 	if save_system.current_data.get("jump_boots"):
 		boots.visible = true
 	if save_system.current_data.get("armor"):
+		player_sprite.texture.set_atlas(PLAYERUPGRADED)
 		armor.visible = true
 	if save_system.current_data.get("hookshot"):
 		hookshot.visible = true
@@ -28,6 +34,13 @@ func _ready() -> void:
 		sword.visible = true
 	if save_system.current_data.get("gloves"):
 		gloves.visible = true
+		
+	if save_system.current_data.get("name") == "Hime":
+		player_sprite.texture.set_atlas(HIME)
+		player_portrait.texture.set_region(Rect2(0,32,32,32))
+	elif save_system.current_data.get("name") == "Lance":
+		player_sprite.texture.set_atlas(LANCE)
+		player_portrait.texture.set_region(Rect2(0,64,32,32))
 
 
 func obtain_sword():
