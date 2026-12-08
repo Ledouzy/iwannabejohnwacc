@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://yxf20l4mb2dl"]
+
+[ext_resource type="Script" uid="uid://bkpuvbirmem1l" path="res://scripts/logic/camera_unlock.gd" id="1_ny4bo"]
+
+[node name="CameraUnlock" type="Area2D" unique_id=1340451329 node_paths=PackedStringArray("camera")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ny4bo")
+camera = NodePath("")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

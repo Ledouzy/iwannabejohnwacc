@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://uubj1fhojd3u"]
+
+[ext_resource type="Script" uid="uid://o4qrqh67rm51" path="res://scripts/logic/camera_lock.gd" id="1_sj7vx"]
+
+[node name="CameraLock" type="Area2D" unique_id=1845934235]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_sj7vx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
