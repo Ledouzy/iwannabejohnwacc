@@ -188,6 +188,10 @@ func obtain_armor():
 	if save_system.current_data.get("name") != "Hime" and save_system.current_data.get("name") != "Lance":
 		player.change_to_armor_sprite()
 	has_armor = true
+	MAX_HEALTH = 8
+	health = MAX_HEALTH
+	var game_manager = %GameManager
+	game_manager.update_hearts()
 	
 
 ## when death timer runs out, reload current scene

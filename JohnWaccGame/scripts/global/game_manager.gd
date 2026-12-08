@@ -55,6 +55,21 @@ func _ready() -> void:
 	stage_label.text = stage_names.get(int(save_system.current_data.stage))
 
 
+func update_hearts():
+	for number_of_hearts in (player.MAX_HEALTH-max_health)/2:
+		# instantiate a heart and add it to the list
+		var heart = HEART.instantiate()
+		
+		heartsContainer.add_child(heart)
+		
+		# keep the heart stored in a list to keep access in order
+		hearts.append(heart)
+	
+	# keep track of the health of the player
+	max_health = player.MAX_HEALTH
+	health = max_health
+
+
 func _process(delta: float) -> void:
 	# update health in process, technically could just have a function to do that like for coins
 	health_label.text = str(player.get_health()) + "/" + str(player.get_max_health())
