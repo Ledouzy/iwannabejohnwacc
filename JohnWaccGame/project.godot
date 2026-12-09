@@ -36,6 +36,7 @@ scene_manager="*uid://danqm66esm7xh"
 audio_manager="*uid://b14o7v5ncnymy"
 save_system="*uid://62mwuruemgld"
 SignalBus="*uid://cy1b3fl3pacpy"
+InputBuffer="*uid://ogyiydkjsro4"
 
 [display]
 

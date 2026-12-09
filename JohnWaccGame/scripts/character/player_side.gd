@@ -447,7 +447,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY * 0.25
 	
 	# If held, or first tapped we give full height, also handles multiple jumps
-	if Input.is_action_just_pressed("jump") and ((can_jump or (jumps > 0)) and !cant_jump or hookshot_cling):
+	if ((can_jump or (jumps > 0)) and !cant_jump or hookshot_cling) and InputBuffer.try_consume("jump"):
 		#already jumped, remove that shit
 		can_jump = false
 		can_hook = true
@@ -546,7 +546,7 @@ func _physics_process(delta: float) -> void:
 		waitforanimationend = false
 		
 	# Handles attacking, right now only for sword and on side
-	if Input.is_action_just_pressed("attack") and !waitforanimationend and !pickupanim and !hookshot_active and !hookshot_target and has_sword:
+	if !waitforanimationend and !pickupanim and !hookshot_active and !hookshot_target and has_sword and !attackanim and InputBuffer.try_consume("attack"):
 		# print("attack") # debug message
 		# we are attacking
 		attackanim = true
